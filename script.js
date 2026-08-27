@@ -1,55 +1,6 @@
-let secretNumber;
-let attempts = 0;
-
-const input = document.getElementById("guessInput");
-const guessBtn = document.getElementById("guessBtn");
-const restartBtn = document.getElementById("restartBtn");
-const message = document.getElementById("message");
-const attemptsText = document.getElementById("attempts");
-
-function startGame() {
-  secretNumber = Math.floor(Math.random() * 100) + 1;
-  attempts = 0;
-  attemptsText.textContent = attempts;
-  message.textContent = "I have chosen a number. Can you guess it?";
-  input.value = "";
-  input.disabled = false;
-  guessBtn.disabled = false;
-  input.focus();
-}
-
-function makeGuess() {
-  const guess = Number(input.value);
-
-  if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
-    message.textContent = "⚠️ Please enter a number from 1 to 100.";
-    return;
-  }
-
-  attempts++;
-  attemptsText.textContent = attempts;
-
-  if (guess < secretNumber) {
-    message.textContent = "📈 Too low! Try a higher number.";
-  } else if (guess > secretNumber) {
-    message.textContent = "📉 Too high! Try a lower number.";
-  } else {
-    message.textContent = `🎉 Correct! You guessed it in ${attempts} attempt${attempts === 1 ? "" : "s"}!`;
-    input.disabled = true;
-    guessBtn.disabled = true;
-  }
-
-  input.select();
-}
-
-guessBtn.addEventListener("click", makeGuess);
-
-input.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") {
-    makeGuess();
-  }
-});
-
-restartBtn.addEventListener("click", startGame);
-
-startGame();
+const input=document.getElementById('input'),chat=document.getElementById('chat'),welcome=document.getElementById('welcome');
+function promptText(t){input.value=t;input.focus()}
+function add(t,c){if(welcome)welcome.style.display='none';const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function reply(t){let x=t.toLowerCase();if(x.includes('hello')||x.includes('hi'))return'Hello! 👋 I’m Ask Ashoka. How can I help you learn today?';if(x.includes('ai')||x.includes('artificial intelligence'))return'Artificial Intelligence (AI) is the field of creating systems that can learn, reason, understand language and recognize patterns.';if(x.includes('nlp'))return'NLP stands for Natural Language Processing. It helps computers understand and work with human language, such as chatbots, translation and text summarization.';if(x.includes('python'))return'Python is a simple, high-level programming language widely used in AI, NLP, data science and automation.';if(x.includes('concept map'))return'Machine Learning → Data → Training → Model → Prediction → Evaluation. Main types: Supervised, Unsupervised and Reinforcement Learning.';return'I’m the Ask Ashoka demo. This webpage has a ChatGPT-like interface. A real AI response requires connecting it to a secure AI backend.'}
+function send(e){e.preventDefault();let t=input.value.trim();if(!t)return;add(t,'usermsg');input.value='';setTimeout(()=>add(reply(t),'aimsg'),400)}
+function newChat(){chat.innerHTML='';chat.appendChild(welcome);welcome.style.display='block';input.value=''}

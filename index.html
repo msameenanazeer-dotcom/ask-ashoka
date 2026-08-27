@@ -1,25 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Number Guessing Game</title>
-  <link rel="stylesheet" href="style.css">
-</head>
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ask Ashoka</title><link rel="stylesheet" href="style.css"></head>
 <body>
-  <div class="game-card">
-    <h1>🎯 Number Guessing Game</h1>
-    <p class="subtitle">Guess a number between 1 and 100</p>
-
-    <input id="guessInput" type="number" min="1" max="100" placeholder="Enter your guess">
-    <button id="guessBtn">Guess</button>
-
-    <p id="message">I have chosen a number. Can you guess it?</p>
-    <p>Attempts: <strong id="attempts">0</strong></p>
-
-    <button id="restartBtn" class="restart">🔄 Play Again</button>
-  </div>
-
-  <script src="script.js"></script>
-</body>
-</html>
+<aside><div class="brand"><b>A</b> Ask Ashoka</div><button onclick="newChat()">＋ New chat</button><h4>Recent chats</h4><p>Introduction to AI</p><p>NLP concepts</p><p>Python programming</p><div class="user">S &nbsp; Student</div></aside>
+<main><header><span>Ask Ashoka</span></header><section id="chat"><div id="welcome"><div class="big">A</div><h1>What can I help with?</h1><p>Your AI learning assistant</p><div class="cards"><button onclick="promptText('Explain Artificial Intelligence')">💡 Explain AI</button><button onclick="promptText('Teach me NLP')">📚 Learn NLP</button><button onclick="promptText('Help me with Python')">💻 Python help</button><button onclick="promptText('Create a concept map for Machine Learning')">🧠 Concept map</button></div></div></section>
+<form onsubmit="send(event)"><textarea id="input" placeholder="Message Ask Ashoka..."></textarea><button class="send">➤</button></form><small>Ask Ashoka can make mistakes. Check important information.</small></main>
+<script src="script.js"></script></body></html>
